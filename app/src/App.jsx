@@ -86,7 +86,7 @@ export default function App() {
   // the dock, the palette and the section console share one engine.
   return (
     <JarvisProvider>
-      <Loader ready={sceneReady} />
+      <Loader ready={sceneReady} timeout={matchMedia('(max-width: 640px)').matches ? 1200 : 2500} />
 
       <a className="skip-link" href="#main">
         Skip to content

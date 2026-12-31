@@ -54,6 +54,8 @@ export async function post(body) {
   return j;
 }
 
+/** On a phone only this many tools show until "Show all" is pressed. */
+const PHONE_MAX = 24;
 const bus = new EventTarget();
 let state = { base: null, remote: null, hidden: [], owner: null, hasPin: true, ready: false, error: '' };
 function emit(patch) {
@@ -111,7 +113,9 @@ export function useTools() {
     for (const t of state.base || []) map.set(t.id, { ...t, source: 'base' });
     for (const id of state.hidden || []) map.delete(id);
     for (const t of state.owner || state.remote || []) map.set(t.id, { ...t, source: 'live' });
-    return [...map.values()].filter((t) => !t.deleted);
+    // A public tool whose link the owner also keeps is shown once, as the owner's.
+    const live = new Set([...map.values()].filter((t) => t.source === 'live').map((t) => t.url));
+    return [...map.values()].filter((t) => !t.deleted && !(t.source === 'base' && live.has(t.url)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.base, state.remote, state.hidden, state.owner]);
 
@@ -683,6 +687,8 @@ export default function Tools() {
   const [cat, setCat] = useState('All');
   const [proj, setProj] = useState('All');
   const [view, setView] = useState(() => store.get('rh-tool-view', 'grid'));
+  const [showAll, setShowAll] = useState(false);
+  const phone = typeof matchMedia === 'function' && matchMedia('(max-width: 640px)').matches;
   const pins = usePins(); // shared with the palette, dock and J.A.R.V.I.S.
   const [editing, setEditing] = useState(null);
   const [editOpen, setEditOpen] = useState(false);
@@ -888,7 +894,7 @@ export default function Tools() {
         {pin && trash && <TrashPanel pin={pin} onClose={() => setTrash(false)} />}
 
         <div className="tgrid" data-view={view}>
-          {shown.map((t, i) => (
+          {(phone && !showAll ? shown.slice(0, PHONE_MAX) : shown).map((t, i) => (
             <ToolCard key={t.id} index={i} t={t} view={view} pinned={pins.includes(t.id)} onPin={togglePin} admin={!!pin} onEdit={onEdit} onDelete={onDelete} onVisibility={onVisibility} />
           ))}
           <button type="button" className="tool tool--add" data-view={view} onClick={startAdd}>
@@ -906,6 +912,12 @@ export default function Tools() {
           )}
         </div>
       </div>
+
+      {phone && !showAll && shown.length > PHONE_MAX && (
+        <div className="tmore wrap">
+          <button type="button" className="tbtn" onClick={() => setShowAll(true)}>Show all {shown.length}</button>
+        </div>
+      )}
 
       <PinDialog open={pinOpen} hasPin={hasPin} onClose={() => {
         setPinOpen(false);

@@ -1278,3 +1278,14 @@ a { color: inherit; }
   }
   .hero__viewport { min-height: 320px; }
 }
+
+.brandcard {
+  display:block;
+  width:100%;
+  max-width:460px;
+  height:auto;
+  margin-top:28px;
+  border-radius:18px;
+  border:1px solid var(--line-2, rgba(255, 255, 255, .12));
+  box-shadow:0 30px 70px -40px #000000e6;
+}

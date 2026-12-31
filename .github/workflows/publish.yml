@@ -1,0 +1,39 @@
+# Builds the site after a change of the source on main and commits the built
+# files to the repository root (what `npm run publish:pages` does by hand), so a
+# change can be made from any device or chat without a local build.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'scripts/**', 'vite.config.js', 'package.json', 'package-lock.json', '.github/workflows/publish.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run publish:pages
+      - name: Commit the built site
+        run: |
+          git add -A
+          git diff --cached --quiet && { echo "Nothing new to publish"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Publish the built site"
+          git push

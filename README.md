@@ -136,6 +136,9 @@ respects the same `base` as production, so what you see locally is what Pages se
 
 ## 3. Deploying
 
+Pushing a change of `app/` to `main` is enough: the Action **Publish** builds the site and commits
+the built files to the repository root. The steps below do the same by hand.
+
 ### The normal flow
 
 ```bash
