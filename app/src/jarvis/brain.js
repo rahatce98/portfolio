@@ -118,7 +118,7 @@ async function detectOllama() {
     return { ok: true, detail: ollamaModel };
   } catch {
     // From the published https site Ollama must also allow the origin.
-    return { ok: false, detail: location.hostname === 'localhost' ? 'not running — start Ollama (optional)' : 'not reachable — run Ollama with OLLAMA_ORIGINS=https://rahatce98.github.io' };
+    return { ok: false, detail: location.hostname === 'localhost' ? 'not running — start Ollama (optional)' : 'not reachable — run Ollama with OLLAMA_ORIGINS=' + location.origin };
   }
 }
 

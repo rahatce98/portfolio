@@ -58,7 +58,7 @@ export default function Nav() {
         <div className="nav__inner">
           <a className="brand" href="#home" onClick={(e) => go(e, sections[0])}>
             <span className="brand__mark brand__mark--photo">
-              <img src={`${import.meta.env.BASE_URL}${person.photo}`} alt="" width="40" height="40" />
+              <img src={`${import.meta.env.BASE_URL}assets/img/rahat-emblem.png`} alt="Rahat Technologies" width="40" height="40" />
               <i aria-hidden="true" />
             </span>
             <span className="brand__text">

@@ -46,6 +46,16 @@ export default function Contact() {
               <Pin style={{ width: 14, height: 14 }} />
               {contact.location}
             </p>
+            <img
+              className="brandcard"
+              src={`${import.meta.env.BASE_URL}assets/img/rahat-technologies.jpg`}
+              alt="Md. Rahat Hossain, Founder and Engineer, Rahat Technologies"
+              width="754"
+              height="468"
+              loading="lazy"
+              decoding="async"
+              data-reveal
+            />
           </div>
 
           <div className="links">

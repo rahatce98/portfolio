@@ -38,7 +38,7 @@ function serviceWorker() {
         if (out.type === 'chunk' && Object.keys(out.modules || {}).some((m) => optional.test(m))) continue;
         files.push(name);
       }
-      const statics = ['', 'index.html', 'manifest.webmanifest', 'tools.json', 'bookmarks.json', 'assets/favicon.svg', 'assets/img/profile.jpg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
+      const statics = ['', 'index.html', 'manifest.webmanifest', 'tools.json', 'bookmarks.json', 'assets/icons/favicon-64.png', 'assets/img/rahat-emblem.png', 'assets/img/profile.jpg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
       const precache = [...statics, ...files.sort()].map((f) => BASE + f);
       const version = createHash('sha1').update(precache.join('|')).digest('hex').slice(0, 10);
       const src = readFileSync(new URL('./scripts/sw.template.js', import.meta.url), 'utf8')
