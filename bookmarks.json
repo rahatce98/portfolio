@@ -1344,6 +1344,134 @@
     "jobs"
    ],
    "added": "2026-09-23"
+  },
+  {
+   "id": "bm-lmsys-chat",
+   "name": "LMSYS Chat",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "AI",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Chat with open large language models.",
+   "url": "https://chat.lmsys.org/",
+   "tags": [
+    "bookmark",
+    "ai"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-gpt-excel",
+   "name": "GPT Excel",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "AI",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "AI formulas, scripts and SQL for spreadsheets.",
+   "url": "https://gptexcel.uk/dashboard",
+   "tags": [
+    "bookmark",
+    "ai"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-exness-web-trading",
+   "name": "Exness Web Trading",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "Markets",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Exness web terminal.",
+   "url": "https://my.exness.com/webtrading/",
+   "tags": [
+    "bookmark",
+    "markets"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-tapedelta-chart-terminal",
+   "name": "TapeDelta Chart Terminal",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "Markets",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Orderbook heatmap and signals.",
+   "url": "https://app.tapedelta.com/trading/chart-terminal",
+   "tags": [
+    "bookmark",
+    "markets"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-trade-check",
+   "name": "Trade Check",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "Markets",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Personal trade analysis page.",
+   "url": "https://claude.ai/artifact/4sxhE8pcvBqZ2CTS7WaEUE",
+   "tags": [
+    "bookmark",
+    "markets"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-edclub-typing",
+   "name": "EdClub Typing",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "Learning",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Touch typing practice.",
+   "url": "https://www.edclub.com/sportal/program-3/3263.play",
+   "tags": [
+    "bookmark",
+    "learning"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-youtube",
+   "name": "YouTube",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "Learning",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Video.",
+   "url": "https://www.youtube.com/",
+   "tags": [
+    "bookmark",
+    "learning"
+   ],
+   "added": "2026-09-23"
+  },
+  {
+   "id": "bm-teletalk-job-portal-2",
+   "name": "Teletalk Job Portal",
+   "owner": "Rahat",
+   "project": "Bookmarks",
+   "category": "Jobs",
+   "kind": "Bookmark",
+   "status": "live",
+   "description": "Government job circulars and applications (BD).",
+   "url": "https://alljobs.teletalk.com.bd/bn/",
+   "tags": [
+    "bookmark",
+    "jobs"
+   ],
+   "added": "2026-09-23"
   }
  ]
 }
